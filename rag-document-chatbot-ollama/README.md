@@ -1,315 +1,214 @@
-📌 **RAG Document Chatbot (Ollama + Qdrant)**
+# 📌 RAG Document Chatbot (Ollama + Qdrant)
 
+## 🔥 Key Highlights
 
+* Fully **offline RAG system** using local LLM (Ollama)
+* High-performance **semantic search with Qdrant**
+* Supports **PDF-based question answering with citations**
+* Designed for **real-world document analysis use cases**
 
-🚀 **Overview**
+---
 
+## 🚀 Overview
 
-This project is a **Retrieval-Augmented Generation (RAG) chatbot** that answers questions from PDF documents using a local Large Language Model (LLM). It combines **vector search (Qdrant)** with **LLM reasoning (Ollama)** to generate accurate, context-aware answers with source references.
+This project is a **Retrieval-Augmented Generation (RAG) chatbot** that answers questions from PDF documents using a local Large Language Model (LLM).
 
-This system is designed to work fully **offline**, making it suitable for secure and private document analysis.
+It combines:
 
-\---
+* **Vector search (Qdrant)** for retrieving relevant document chunks
+* **LLM reasoning (Ollama)** for generating accurate responses
 
+👉 The system works entirely **offline**, making it suitable for **secure, private, and enterprise applications**.
 
+---
 
-🧠 **Features**
+## 💡 What This Project Solves
 
+Searching through large documents manually is time-consuming.
 
+This project enables users to:
 
-• 📄 PDF document ingestion and processing
+* Ask natural language questions
+* Retrieve relevant information instantly
+* Get context-aware answers with references
 
-• 🔍 Semantic search using vector embeddings
+---
 
-• 🤖 Local LLM responses using Ollama
+## 🧠 Features
 
-• 📌 Page-level citation support
+* 📄 PDF document ingestion and processing
+* 🔍 Semantic search using vector embeddings
+* 🤖 Local LLM responses using Ollama
+* 📌 Page-level citation support
+* ⚡ Fast retrieval using Qdrant vector database
+* 🌐 Simple web interface
+* 🔒 Fully local (no external APIs required)
 
-• ⚡ Fast retrieval using Qdrant vector database
+---
 
-• 🌐 Simple web interface using FastAPI
+## 🛠️ Tech Stack
 
-• 🔒 Fully local (no external API required)
+* **Backend:** FastAPI (Python)
+* **Vector Database:** Qdrant
+* **Embeddings:** FastEmbed
+* **LLM:** Ollama (Gemma / LLaMA models)
+* **Document Processing:** PyPDF
+* **Containerization:** Docker
 
+---
 
+## 📂 Project Structure
 
-\---
-
-
-
-🛠️ **Tech Stack**
-
-
-
-• **Backend:** FastAPI (Python)
-
-• **Vector Database:** Qdrant
-
-• **Embeddings:** FastEmbed
-
-• **LLM:** Ollama (Gemma / LLaMA models)
-
-• **Document Processing:** PyPDF
-
-• **Other Tools:** Docker
-
-
-
-\---
-
-
-
-📂 **Project Structure**
-
-
-
-
-
+```
 rag-document-chatbot-ollama/
-
 │── app/
-
-│   ├── main.py          # FastAPI app (UI + endpoints)
-
-│   ├── ingest.py        # PDF ingestion \& chunking
-
-│   ├── rag.py           # Retrieval + LLM logic
-
+│   ├── main.py
+│   ├── ingest.py
+│   ├── rag.py
 │
-
 │── data/
-
-│   └── sample.pdf       # Example document
-
+│   └── sample.pdf
 │
-
+│── results/
+│   ├── ui.png
+│   ├── query.png
+│   ├── output.png
+│
 │── requirements.txt
-
 │── README.md
-
 │── .gitignore
+```
 
+---
 
+## 📷 Output / Demo
 
+### User Interface
 
+![UI](results/ui.png)
 
-\---
+### Query Example
 
+![Query](results/query.png)
 
+### Response Output
 
-⚙️ **Setup Instructions**
+![Output](results/output.png)
 
+---
 
+## ⚙️ Setup Instructions
 
-1️⃣ **Clone the Repository**
+### 1️⃣ Clone the Repository
 
-
-
-git clone https://github.com/yourusername/rag-document-chatbot-ollama
-
+```bash
+git clone https://github.com/chittu004/rag-document-chatbot-ollama
 cd rag-document-chatbot-ollama
+```
 
+---
 
+### 2️⃣ Install Dependencies
 
-\---
-
-
-
-2️⃣ **Install Dependencies**
-
-
-
+```bash
 pip install -r requirements.txt
+```
 
+---
 
+### 3️⃣ Start Qdrant
 
-\---
-
-
-
-3️⃣ **Start Qdrant (Vector Database)**
-
-
-
+```bash
 docker run -p 6333:6333 qdrant/qdrant
+```
 
+---
 
+### 4️⃣ Start Ollama
 
-\---
-
-
-
-4️⃣ **Start Ollama (Local LLM)**
-
-
-
+```bash
 ollama run gemma3:4b
+```
 
+> You can also use: `llama3`
 
+---
 
-> You can also use other models like 'llama3'
+### 5️⃣ Add PDF Documents
 
+Place PDFs inside:
 
-
-\---
-
-
-
-5️⃣ **Add PDF Documents**
-
-
-
-Place your PDF files inside the 'data/' folder:
-
-
-
+```
 data/
+```
 
+---
 
+### 6️⃣ Run Ingestion
 
-\---
-
-
-
-6️⃣ **Run Ingestion Pipeline**
-
-
-
+```bash
 python app/ingest.py
+```
 
+---
 
+### 7️⃣ Run Application
 
-This will:
-
-
-
-• Read PDF files
-
-• Split into chunks
-
-• Generate embeddings
-
-• Store them in Qdrant
-
-
-
-\---
-
-
-
-7️⃣ **Start the Application**
-
-
-
+```bash
 uvicorn app.main:app --reload
+```
 
+---
 
+### 8️⃣ Open in Browser
 
-\---
+```
+http://127.0.0.1:5000
+```
 
+---
 
+## ⚙️ How It Works
 
-8️⃣ **Open in Browser**
-
-
-
-http://127.0.0.1:5000 
-
-
-
-\---
-
-
-
-💬 **Example Usage**
-
-
-
-Ask questions like:
-
-
-
-• "What is the main topic of the document?"
-
-• "Summarize the key points"
-
-• "Explain the concept discussed on page 3"
-
-
-
-👉 The system retrieves relevant chunks and generates answers with context.
-
-
-
-\---
-
-
-
-📊 **Architecture**
-
-
-
+```
 PDF → Chunking → Embeddings → Qdrant → Retrieval → Ollama → Response
+```
 
+---
 
+## 🎯 Why This Project
 
-\---
+* Demonstrates a **real-world RAG pipeline**
+* Shows integration of **LLM + Vector Database**
+* Works **offline (important for enterprise use cases)**
+* Highlights **end-to-end AI system design skills**
 
+---
 
+## 📌 Future Improvements
 
-📌 **Future Improvements**
+* 🎨 Streamlit / React UI
+* 🌍 Multi-document support
+* 🚀 API deployment (Docker / Cloud)
+* 🔐 Authentication system
+* 📊 Logging & monitoring
 
+---
 
+## 🙌 Acknowledgements
 
-• 🎨 Streamlit or React UI
+* Qdrant
+* Ollama
+* FastAPI
 
-• 🌍 Multi-document support
+---
 
-• 🚀 API deployment (Docker / Cloud)
-
-• 🔐 Authentication system
-
-• 📊 Logging \& monitoring
-
-
-
-\---
-
-
-
-🙌 **Acknowledgements**
-
-
-
-• Qdrant (Vector Database)
-
-• Ollama (Local LLM runtime)
-
-• FastAPI (Backend framework)
-
-
-
-\---
-
-
-
-📬 **Contact**
-
-
+## 📬 Contact
 
 **Chittrarasu K**
-
 📍 Chennai, India
+🔗 https://linkedin.com/in/chittrarasu-k-396545251
 
-🔗 LinkedIn: https://linkedin.com/in/chittrarasu-k-396545251
-
-
-
-\---
-
-
+---
 
 ⭐ If you found this project useful, consider giving it a star!
-
-
-
